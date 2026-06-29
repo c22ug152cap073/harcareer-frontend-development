@@ -1,0 +1,48 @@
+:root {
+
+  /* Primary Brand Colors */
+
+  --primary-color: #0D9488;
+  --primary-hover: #0F766E;
+  --primary-light: rgba(13, 148, 136, 0.1);
+
+  --secondary-color: #F97316;
+  --secondary-hover: #EA580C;
+  --secondary-light: rgba(249, 115, 22, 0.1);
+
+  /* Background */
+
+  --background-color: #F8FAFC;
+  --surface-color: #FFFFFF;
+
+  /* Typography */
+
+  --text-primary: #0F172A;
+  --text-secondary: #64748B;
+
+  /* Border */
+
+  --border-color: #E2E8F0;
+
+  /* Status */
+
+  --success-color: #22C55E;
+  --danger-color: #EF4444;
+  --warning-color: #FACC15;
+
+  /* Border Radius */
+
+  --radius-sm: 8px;
+  --radius-md: 14px;
+  --radius-lg: 20px;
+
+  /* Shadow */
+
+  --shadow-sm: 0 4px 10px rgba(13, 148, 136, 0.08);
+  --shadow-md: 0 8px 24px rgba(13, 148, 136, 0.12);
+
+  /* Transition */
+
+  --transition: all 0.3s ease;
+
+}
