@@ -1,0 +1,389 @@
+.success-page {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  background-color: #f8fafc;
+  padding: 60px 20px;
+  position: relative;
+  overflow: hidden;
+  align-items: center;
+  justify-content: center;
+}
+
+/* Background animated glow blobs */
+.success-bg-glow {
+  position: absolute;
+  width: 450px;
+  height: 450px;
+  border-radius: 50%;
+  filter: blur(120px);
+  opacity: 0.45;
+  z-index: 0;
+  pointer-events: none;
+}
+
+.success-bg-glow-1 {
+  background: radial-gradient(circle, var(--primary-light) 0%, rgba(13, 148, 136, 0.2) 100%);
+  top: -100px;
+  right: -100px;
+  animation: floatSlow 15s ease-in-out infinite alternate;
+}
+
+.success-bg-glow-2 {
+  background: radial-gradient(circle, var(--secondary-light) 0%, rgba(249, 115, 22, 0.15) 100%);
+  bottom: -150px;
+  left: -100px;
+  animation: floatSlow 20s ease-in-out infinite alternate-reverse;
+}
+
+@keyframes floatSlow {
+  0% {
+    transform: translate(0, 0) scale(1);
+  }
+  100% {
+    transform: translate(40px, 30px) scale(1.1);
+  }
+}
+
+.success-container {
+  max-width: 720px;
+  width: 100%;
+  margin: auto;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.success-card {
+  background: rgba(255, 255, 255, 0.95);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1px solid rgba(226, 232, 240, 0.8);
+  border-radius: 24px;
+  padding: 50px 48px;
+  text-align: center;
+  box-shadow: 0 20px 40px -15px rgba(13, 148, 136, 0.08), 0 0 0 1px rgba(13, 148, 136, 0.02);
+  width: 100%;
+  position: relative;
+  overflow: hidden;
+  animation: cardFadeIn 0.8s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.success-card-accent {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 6px;
+  background: linear-gradient(90deg, var(--primary-color), var(--secondary-color));
+}
+
+@keyframes cardFadeIn {
+  0% {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Success Checkmark & Rings */
+.success-icon-container {
+  position: relative;
+  width: 100px;
+  height: 100px;
+  margin: 0 auto 24px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.success-icon-ring-outer {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  background: rgba(34, 197, 94, 0.06);
+  animation: pulseOuter 2.5s infinite ease-in-out;
+}
+
+.success-icon-ring-inner {
+  position: absolute;
+  width: 80%;
+  height: 80%;
+  border-radius: 50%;
+  background: rgba(34, 197, 94, 0.12);
+  animation: pulseInner 2.5s infinite ease-in-out;
+}
+
+.success-icon-wrapper {
+  position: relative;
+  width: 60px;
+  height: 60px;
+  border-radius: 50%;
+  background: var(--success-color);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 8px 16px rgba(34, 197, 94, 0.3);
+  animation: scaleUp 0.6s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+}
+
+.success-icon {
+  font-size: 24px;
+  color: #ffffff;
+}
+
+@keyframes scaleUp {
+  0% {
+    transform: scale(0);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+
+@keyframes pulseOuter {
+  0%, 100% {
+    transform: scale(0.9);
+    opacity: 0.5;
+  }
+  50% {
+    transform: scale(1.1);
+    opacity: 1;
+  }
+}
+
+@keyframes pulseInner {
+  0%, 100% {
+    transform: scale(0.92);
+    opacity: 0.6;
+  }
+  50% {
+    transform: scale(1.05);
+    opacity: 1;
+  }
+}
+
+.success-title {
+  font-size: 32px;
+  font-weight: 700;
+  color: var(--text-primary);
+  margin-bottom: 8px;
+  letter-spacing: -0.5px;
+}
+
+.success-subtitle {
+  font-size: 16px;
+  color: var(--text-secondary);
+  margin-bottom: 36px;
+}
+
+.highlight-text {
+  color: var(--primary-color);
+  font-weight: 600;
+}
+
+/* Steps section */
+.success-steps-container {
+  text-align: left;
+  margin-bottom: 36px;
+}
+
+.steps-title {
+  font-size: 14px;
+  text-transform: uppercase;
+  letter-spacing: 1.5px;
+  color: var(--text-secondary);
+  font-weight: 600;
+  margin-bottom: 16px;
+  border-bottom: 1px solid var(--border-color);
+  padding-bottom: 8px;
+}
+
+.steps-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 20px;
+}
+
+.step-card {
+  background: #ffffff;
+  border: 1px solid var(--border-color);
+  border-radius: 16px;
+  padding: 20px;
+  display: flex;
+  gap: 16px;
+  align-items: flex-start;
+  transition: var(--transition);
+}
+
+.step-card:hover {
+  transform: translateY(-2px);
+  border-color: rgba(13, 148, 136, 0.3);
+  box-shadow: 0 10px 20px rgba(13, 148, 136, 0.04);
+}
+
+.step-icon-box {
+  width: 42px;
+  height: 42px;
+  border-radius: 10px;
+  background: var(--primary-light);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.step-icon {
+  font-size: 18px;
+  color: var(--primary-color);
+}
+
+.step-content h3 {
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--text-primary);
+  margin-bottom: 6px;
+}
+
+.step-content p {
+  font-size: 13px;
+  color: var(--text-secondary);
+  line-height: 1.5;
+}
+
+/* Inspirational Quote Box */
+.success-quote-card {
+  background: linear-gradient(135deg, rgba(13, 148, 136, 0.04) 0%, rgba(249, 115, 22, 0.02) 100%);
+  border-left: 4px solid var(--primary-color);
+  border-radius: 0 16px 16px 0;
+  padding: 24px;
+  text-align: left;
+  position: relative;
+  margin-bottom: 24px;
+  display: flex;
+  gap: 14px;
+}
+
+.quote-icon {
+  font-size: 20px;
+  color: var(--primary-color);
+  opacity: 0.3;
+  flex-shrink: 0;
+  margin-top: 4px;
+}
+
+.quote-text-wrapper {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.quote-text {
+  font-size: 14px;
+  color: #475569;
+  line-height: 1.6;
+  font-style: italic;
+}
+
+.quote-author {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--text-primary);
+}
+
+.success-closing-note {
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--primary-color);
+  margin-bottom: 36px;
+}
+
+/* Primary Button Styling */
+.success-actions {
+  display: flex;
+  justify-content: center;
+}
+
+.btn-primary-gradient {
+  background: linear-gradient(135deg, var(--primary-color) 0%, #0f766e 100%);
+  color: #ffffff;
+  padding: 14px 32px;
+  font-size: 15px;
+  font-weight: 600;
+  border-radius: 12px;
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  box-shadow: 0 4px 14px rgba(13, 148, 136, 0.25);
+  transition: all 0.25s ease;
+  font-family: inherit;
+}
+
+.btn-primary-gradient:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 20px rgba(13, 148, 136, 0.35);
+  background: linear-gradient(135deg, #0f766e 0%, #0d9488 100%);
+}
+
+.btn-primary-gradient:active {
+  transform: translateY(0);
+}
+
+.success-actions-icon {
+  font-size: 15px;
+}
+
+/* Responsive adjustments */
+@media (max-width: 768px) {
+  .success-page {
+    padding: 40px 16px;
+  }
+  .success-card {
+    padding: 36px 24px;
+  }
+  .success-title {
+    font-size: 26px;
+  }
+  .steps-grid {
+    grid-template-columns: 1fr;
+    gap: 16px;
+  }
+}
+
+@media (max-width: 480px) {
+  .success-page {
+    padding: 24px 16px;
+  }
+  .success-bg-glow {
+    width: 280px;
+    height: 280px;
+    filter: blur(80px);
+  }
+  .success-card {
+    padding: 32px 20px;
+  }
+  .success-title {
+    font-size: 22px;
+  }
+  .success-subtitle {
+    font-size: 14.5px;
+    margin-bottom: 28px;
+  }
+  .step-card {
+    padding: 16px;
+    gap: 12px;
+  }
+  .success-quote-card {
+    flex-direction: column;
+    padding: 18px;
+    gap: 10px;
+  }
+  .quote-icon {
+    margin-top: 0;
+  }
+}

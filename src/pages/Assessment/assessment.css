@@ -1,0 +1,424 @@
+/* GoogleFormClone.css */
+
+@import url("https://fonts.googleapis.com/css2?family=Roboto:wght@400;500&family=Google+Sans:wght@400;500&display=swap");
+
+:root {
+  --primary-teal: #0d9488;
+  --primary-teal-dark: #0b7c72;
+  --primary-teal-light: #e6f6f4;
+  --secondary-orange: #f97316;
+  --secondary-orange-dark: #dc5f0a;
+  --secondary-orange-light: #fff1e6;
+
+  --surface: #ffffff;
+  --page-bg: #f0fdfb;
+  --border-default: #dadce0;
+  --border-hover: #b6b9bf;
+  --text-primary: #202124;
+  --text-secondary: #5f6368;
+  --text-placeholder: #80868b;
+  --error-red: #d93025;
+
+  --radius-card: 8px;
+  --shadow-card: 0 1px 2px 0 rgba(60, 64, 67, 0.3),
+    0 1px 3px 1px rgba(60, 64, 67, 0.15);
+
+  /* Google Forms uses Google Sans for headings/titles and Roboto for
+     everything else (questions, options, body copy). */
+  /* --font-display: "Google Sans", Roboto, Arial, sans-serif;
+  --font-body: Roboto, Arial, sans-serif; */
+}
+
+* {
+  box-sizing: border-box;
+}
+
+.gform-page {
+  min-height: 100vh;
+  background-color: #F8F6FD;
+  font-family: var(--font-body);
+  color: var(--text-primary);
+  padding-bottom: 80px;
+  text-align: left;
+}
+
+.gform-container {
+  max-width: 760px;
+  margin: 0 auto;
+  padding: 24px 16px 0;
+}
+
+/* ---------- Cover image ---------- */
+.gform-cover-image {
+  width: 100%;
+  height: 200px;
+  object-fit: cover;
+  border-radius: var(--radius-card) var(--radius-card) 0 0;
+  display: block;
+}
+
+/* ---------- Header card ----------
+   Google Forms editor uses a colored LEFT accent bar on each card,
+   not a top stripe. Matches the screenshots provided. */
+.gform-header-card {
+  background: var(--surface);
+  border-radius: 0 0 var(--radius-card) var(--radius-card);
+  box-shadow: var(--shadow-card);
+  border-top: 10px solid var(--primary-teal);
+  padding: 24px 24px 20px;
+  margin-bottom: 24px;
+}
+
+/* When there is no cover image, header card gets full rounded corners
+   and sits with no image above it. */
+.gform-header-card.no-cover {
+  border-radius: var(--radius-card);
+}
+
+.gform-title {
+  font-family: var(--font-display);
+  font-size: 32px;
+  font-weight: 400;
+  line-height: 40px;
+  color: var(--text-primary);
+  margin: 0 0 8px;
+  word-break: break-word;
+  text-align: left;
+}
+
+.gform-description {
+  font-family: var(--font-body);
+  font-size: 14px;
+  line-height: 20px;
+  color: var(--text-primary);
+  margin: 0 0 16px;
+  white-space: pre-wrap;
+  text-align: left;
+}
+
+/* "About" text block — styled like a Google Forms description block,
+   slightly muted, sits under the main description. */
+.gform-about-box {
+  background: var(--primary-teal-light);
+  border-radius: 4px;
+  padding: 12px 16px;
+  margin: 0 0 16px;
+}
+
+.gform-about-label {
+  font-family: var(--font-body);
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--primary-teal-dark);
+  text-transform: uppercase;
+  letter-spacing: 0.4px;
+  margin: 0 0 4px;
+}
+
+.gform-about-text {
+  font-family: var(--font-body);
+  font-size: 14px;
+  line-height: 20px;
+  color: var(--text-primary);
+  margin: 0;
+}
+
+.gform-required-note {
+  font-family: var(--font-body);
+  font-size: 13px;
+  color: var(--text-secondary);
+  margin-top: 16px;
+}
+
+.gform-required-asterisk {
+  color: var(--secondary-orange);
+}
+
+/* ---------- Section heading ----------
+   No card chrome here anymore — this is just a label that sits above its
+   group of question cards, like a section title in Google Forms. */
+.gform-section-group {
+  margin-bottom: 8px;
+}
+
+.gform-section-heading {
+  padding: 16px 8px 12px;
+}
+
+.gform-section-title {
+  font-family: var(--font-display);
+  font-size: 20px;
+  font-weight: 500;
+  color: var(--primary-teal-dark);
+  margin: 0 0 4px;
+  text-align: left;
+}
+
+.gform-section-description {
+  font-family: var(--font-body);
+  font-size: 13px;
+  color: var(--text-secondary);
+  margin: 0;
+  text-align: left;
+}
+
+/* ---------- Question card ----------
+   Every question is now its OWN card: own shadow, own rounded corners,
+   own teal left accent bar — matching how Google Forms renders each
+   question as a separate block. */
+.gform-question-card {
+  background: var(--surface);
+  border-radius: var(--radius-card);
+  box-shadow: var(--shadow-card);
+  border-left: 10px solid var(--primary-teal);
+  padding: 20px 24px 24px;
+  margin-bottom: 16px;
+}
+
+.gform-question-text {
+  font-family: var(--font-body);
+  font-size: 16px;
+  font-weight: 500;
+  color: var(--text-primary);
+  margin: 0 0 16px;
+  line-height: 24px;
+  text-align: left;
+}
+
+/* ---------- Text (paragraph) question ---------- */
+.gform-text-input {
+  width: 100%;
+  max-width: 480px;
+  border: none;
+  border-bottom: 1px solid var(--border-default);
+  background: transparent;
+  font-family: var(--font-body);
+  font-size: 14px;
+  color: var(--text-primary);
+  padding: 4px 0 8px;
+  outline: none;
+  resize: none;
+  min-height: 28px;
+}
+
+.gform-text-input::placeholder {
+  color: var(--text-placeholder);
+}
+
+.gform-text-input:focus {
+  border-bottom: 2px solid var(--primary-teal);
+  padding-bottom: 7px;
+}
+
+.gform-text-input.gform-invalid {
+  border-bottom: 2px solid var(--error-red);
+}
+
+/* ---------- Likert scale — VERTICAL list, one option per row ----------
+   Each row: radio button, then label text beside it. No grid/columns. */
+.gform-likert-list {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  margin-top: 8px;
+}
+
+.gform-likert-option {
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 14px;
+  padding: 10px 4px;
+  cursor: pointer;
+  border-radius: 4px;
+  text-align: left;
+}
+
+.gform-likert-option:hover {
+  background-color: rgba(13, 148, 136, 0.04);
+}
+
+.gform-likert-label {
+  font-family: var(--font-body);
+  font-size: 14px;
+  line-height: 20px;
+  color: var(--text-primary);
+  text-align: left;
+}
+
+.gform-radio-outer {
+  width: 20px;
+  height: 20px;
+  flex-shrink: 0;
+  border-radius: 50%;
+  border: 2px solid var(--border-hover);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: border-color 0.15s ease, background-color 0.15s ease;
+  position: relative;
+}
+
+.gform-radio-outer:hover {
+  border-color: var(--primary-teal);
+}
+
+.gform-likert-option input[type="radio"] {
+  position: absolute;
+  opacity: 0;
+  width: 20px;
+  height: 20px;
+  margin: 0;
+  cursor: pointer;
+}
+
+.gform-likert-option input[type="radio"]:checked + .gform-radio-outer {
+  border-color: var(--primary-teal);
+}
+
+.gform-likert-option input[type="radio"]:checked + .gform-radio-outer::after {
+  content: "";
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background-color: var(--primary-teal);
+}
+
+.gform-likert-option input[type="radio"]:focus-visible + .gform-radio-outer {
+  box-shadow: 0 0 0 3px var(--primary-teal-light);
+}
+
+.gform-error-text {
+  font-family: var(--font-body);
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 12px;
+  color: var(--error-red);
+  margin-top: 12px;
+}
+
+/* ---------- Footer / submit ---------- */
+.gform-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 8px 8px 0;
+  margin-top: 8px;
+}
+
+.gform-submit-btn {
+  background-color: var(--primary-teal);
+  color: #ffffff;
+  border: none;
+  border-radius: 4px;
+  font-family: var(--font-display);
+  font-size: 14px;
+  font-weight: 500;
+  padding: 10px 24px;
+  cursor: pointer;
+  transition: background-color 0.15s ease, box-shadow 0.15s ease;
+  box-shadow: 0 1px 2px 0 rgba(60, 64, 67, 0.3);
+}
+
+.gform-submit-btn:hover {
+  background-color: var(--primary-teal-dark);
+  box-shadow: 0 1px 3px 1px rgba(60, 64, 67, 0.25);
+}
+
+.gform-submit-btn:active {
+  background-color: var(--primary-teal-dark);
+}
+
+.gform-clear-link {
+  color: var(--secondary-orange);
+  font-family: var(--font-body);
+  font-size: 14px;
+  font-weight: 500;
+  background: none;
+  border: none;
+  cursor: pointer;
+  padding: 8px 4px;
+}
+
+.gform-clear-link:hover {
+  text-decoration: underline;
+  color: var(--secondary-orange-dark);
+}
+
+.gform-footer-note {
+  font-family: var(--font-body);
+  font-size: 12px;
+  color: var(--text-secondary);
+  margin-top: 32px;
+  padding: 0 8px;
+}
+
+/* ---------- Submitted confirmation screen ---------- */
+.gform-confirmation-card {
+  background: var(--surface);
+  border-radius: var(--radius-card);
+  box-shadow: var(--shadow-card);
+  border-left: 10px solid var(--secondary-orange);
+  padding: 40px 24px;
+  text-align: center;
+}
+
+.gform-confirmation-icon {
+  width: 56px;
+  height: 56px;
+  margin: 0 auto 16px;
+  border-radius: 50%;
+  background-color: var(--primary-teal-light);
+  color: var(--primary-teal);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 28px;
+}
+
+.gform-confirmation-title {
+  font-family: var(--font-display);
+  font-size: 22px;
+  margin: 0 0 8px;
+  color: var(--text-primary);
+}
+
+.gform-confirmation-text {
+  font-family: var(--font-body);
+  font-size: 14px;
+  color: var(--text-secondary);
+  margin: 0 0 24px;
+}
+
+.gform-back-btn {
+  background-color: var(--secondary-orange);
+  color: #fff;
+  border: none;
+  border-radius: 4px;
+  font-family: var(--font-display);
+  font-size: 14px;
+  font-weight: 500;
+  padding: 10px 20px;
+  cursor: pointer;
+}
+
+.gform-back-btn:hover {
+  background-color: var(--secondary-orange-dark);
+}
+
+/* ---------- Progress bar ---------- */
+.gform-progress-track {
+  width: 100%;
+  height: 4px;
+  background-color: var(--primary-teal-light);
+  border-radius: 2px;
+  margin-bottom: 16px;
+  overflow: hidden;
+}
+
+.gform-progress-fill {
+  height: 100%;
+  background-color: var(--secondary-orange);
+  transition: width 0.2s ease;
+}
